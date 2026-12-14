@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Passport Seva — Ministry of External Affairs, Government of India</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+              mono: ['"JetBrains Mono"', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+      h1, h2, h3 {
+        text-wrap: balance;
+      }
+    </style>
+  </head>
+  <body id="page-root" class="bg-[#F8FAFC] text-[#0F172A] font-sans antialiased text-[15px]">
+    <!-- 1. Ministry Accessibility & Language Utility Bar -->
+    <div class="bg-[#0B2545] text-slate-200 px-6 lg:px-12 py-2 border-b border-white/10">
+      <div class="max-w-[1240px] mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2.5">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="w-4 h-4 text-amber-400 shrink-0" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="2.2" />
+            <path d="M12 3v6.8M12 14.2V21M3 12h6.8M14.2 12H21M5.64 5.64l4.8 4.8M13.56 13.56l4.8 4.8M18.36 5.64l-4.8 4.8M10.44 13.56l-4.8 4.8" />
+          </svg>
+          <span id="txt-ministry" class="font-medium tracking-wide">
+            Ministry of External Affairs, Government of India
+          </span>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <button
+            type="button"
+            onclick="toggleScreenReaderNotice()"
+            class="hover:text-white transition-colors underline-offset-4 hover:underline whitespace-nowrap shrink-0"
+          >
+            <span id="txt-sr-btn">Screen Reader Access</span>
+          </button>
+          <span aria-hidden="true" class="text-slate-500">|</span>
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              id="btn-font-normal"
+              onclick="setTextScale('normal')"
+              aria-label="Standard font size"
+              class="px-1.5 py-0.5 rounded text-[11px] bg-white/20 text-white font-semibold"
+            >
+              A
+            </button>
+            <button
+              type="button"
+              id="btn-font-large"
+              onclick="setTextScale('large')"
+              aria-label="Larger font size"
+              class="px-1.5 py-0.5 rounded text-xs text-slate-300 hover:text-white"
+            >
+              A+
+            </button>
+          </div>
+          <span aria-hidden="true" class="text-slate-500">|</span>
+          <div class="inline-flex items-center bg-white/10 rounded p-0.5">
+            <button
+              type="button"
+              id="btn-lang-en"
+              onclick="setLang('en')"
+              class="px-2 py-0.5 rounded text-[11px] font-medium bg-white text-[#0B2545]"
+            >
+              English
+            </button>
+            <button
+              type="button"
+              id="btn-lang-hi"
+              onclick="setLang('hi')"
+              class="px-2 py-0.5 rounded text-[11px] font-medium text-slate-200 hover:text-white"
+            >
+              हिन्दी
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screen Reader Compliance Banner -->
+    <div id="sr-notice" class="hidden bg-amber-50 border-b border-amber-200 px-6 lg:px-12 py-2.5 text-xs text-amber-950">
+      <div class="max-w-[1240px] mx-auto flex items-center justify-between gap-4">
+        <span>
+          GIGW 3.0 &amp; WCAG 2.1 AA Compliance: Keyboard landmark navigation enabled with 4.5:1+ contrast and zero auto-scrolling marquees.
+        </span>
+        <button type="button" onclick="toggleScreenReaderNotice()" class="font-medium underline shrink-0">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. Clean 3-Zone Civic Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-slate-200 px-6 lg:px-12 py-4">
+      <div class="max-w-[1240px] mx-auto flex items-center justify-between gap-8">
+        <a href="#hero" class="flex items-center gap-3 whitespace-nowrap shrink-0">
+          <div class="w-9 h-9 rounded-lg bg-[#0B2545] text-amber-400 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" class="w-5 h-5" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="2.2" />
+              <path d="M12 3v6.8M12 14.2V21M3 12h6.8M14.2 12H21M5.64 5.64l4.8 4.8M13.56 13.56l4.8 4.8M18.36 5.64l-4.8 4.8M10.44 13.56l-4.8 4.8" />
+            </svg>
+          </div>
+          <span id="txt-brand" class="text-lg font-bold tracking-tight text-[#0B2545]">Passport Seva</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#services" id="nav-apply" class="hover:text-[#0B2545] transition-colors whitespace-nowrap">Apply</a>
+          <a href="#hero" onclick="switchConsoleTab('track')" id="nav-track" class="hover:text-[#0B2545] transition-colors whitespace-nowrap">Track Status</a>
+          <a href="#hero" onclick="switchConsoleTab('slots')" id="nav-slots" class="hover:text-[#0B2545] transition-colors whitespace-nowrap">Appointments</a>
+          <a href="#hero" onclick="switchConsoleTab('fees')" id="nav-fees" class="hover:text-[#0B2545] transition-colors whitespace-nowrap">Fees &amp; Docs</a>
+          <a href="#journey" id="nav-centres" class="hover:text-[#0B2545] transition-colors whitespace-nowrap">Process</a>
+        </nav>
+
+        <div class="shrink-0">
+          <button
+            type="button"
+            onclick="openLoginModal()"
+            id="btn-login"
+            class="px-4 py-2.5 bg-[#0B2545] hover:bg-[#13315C] text-white text-sm font-semibold rounded-lg transition-colors whitespace-nowrap"
+          >
+            Citizen Login
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 3. Task-First Hero Section -->
+      <section id="hero" class="bg-white border-b border-slate-200 px-6 lg:px-12 py-10 lg:py-14">
+        <div class="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          <!-- Left 7 Cols: Headline + Interactive Command Console -->
+          <div class="lg:col-span-7 flex flex-col justify-between">
+            <div>
+              <p id="txt-hero-kicker" class="text-xs font-medium text-[#B45309] tracking-wide">
+                Consular, Passport &amp; Visa Division · Official Citizen Portal
+              </p>
+              <h1 id="txt-hero-title" class="mt-2.5 font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-[#0B2545] leading-[1.15] max-w-2xl">
+                Apply, renew, and track your Indian passport with clarity.
+              </h1>
+              <p id="txt-hero-sub" class="mt-3.5 text-slate-600 leading-relaxed max-w-xl">
+                Check live PSK appointment dates, calculate exact statutory fees, and track your application status in one place—before you even log in.
+              </p>
+            </div>
+
+            <!-- Interactive Citizen Command Console -->
+            <div class="mt-7 bg-[#F8FAFC] border border-slate-200 rounded-xl p-5">
+              <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-200/70 rounded-lg">
+                <button
+                  type="button"
+                  id="tab-btn-track"
+                  onclick="switchConsoleTab('track')"
+                  class="py-2 px-3 rounded-md text-xs sm:text-sm font-medium bg-white text-[#0B2545] shadow-sm transition-colors whitespace-nowrap truncate"
+                >
+                  Track Application
+                </button>
+                <button
+                  type="button"
+                  id="tab-btn-slots"
+                  onclick="switchConsoleTab('slots')"
+                  class="py-2 px-3 rounded-md text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap truncate"
+                >
+                  Check Appointments
+                </button>
+                <button
+                  type="button"
+                  id="tab-btn-fees"
+                  onclick="switchConsoleTab('fees')"
+                  class="py-2 px-3 rounded-md text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap truncate"
+                >
+                  Fees &amp; Documents
+                </button>
+              </div>
+
+              <!-- Panel 1: Track Application -->
+              <div id="panel-track" class="mt-4">
+                <form onsubmit="handleTrackSubmit(event)" class="flex flex-col sm:flex-row gap-2.5">
+                  <label for="file-input" class="sr-only">15-Digit File Number</label>
+                  <input
+                    id="file-input"
+                    type="text"
+                    value="DL1064829102426"
+                    placeholder="Enter 15-digit File Number"
+                    class="flex-1 h-11 px-3.5 bg-white border border-slate-300 rounded-lg font-mono text-sm text-slate-900"
+                  />
+                  <button
+                    type="submit"
+                    class="h-11 px-5 bg-[#0B2545] hover:bg-[#13315C] text-white text-sm font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0"
+                  >
+                    Check Status
+                  </button>
+                </form>
+
+                <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+                  <span>Try sample:</span>
+                  <button type="button" onclick="loadSampleTrack('DL1064829102426')" class="font-mono text-[#0B2545] font-semibold hover:underline">
+                    DL1064829102426
+                  </button>
+                  <button type="button" onclick="loadSampleTrack('MH2081749201126')" class="font-mono text-slate-600 hover:underline">
+                    MH2081749201126
+                  </button>
+                </div>
+
+                <div id="track-result" class="mt-4 bg-white border border-slate-200 rounded-lg p-4"></div>
+              </div>
+
+              <!-- Panel 2: Check Appointments -->
+              <div id="panel-slots" class="hidden mt-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-2">
+                    <label for="city-select" class="text-xs font-medium text-slate-600">Passport Office / City:</label>
+                    <select
+                      id="city-select"
+                      onchange="renderSlotsTable()"
+                      class="h-9 px-3 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-900"
+                    >
+                      <option value="New Delhi">New Delhi (RPO Delhi)</option>
+                      <option value="Mumbai">Mumbai (RPO Mumbai)</option>
+                      <option value="Bengaluru">Bengaluru (RPO Bengaluru)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
+                  <table class="w-full text-left text-xs">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-slate-500">
+                      <tr>
+                        <th class="py-2.5 px-3.5 font-medium">Seva Kendra</th>
+                        <th class="py-2.5 px-3 font-medium">Normal Slot</th>
+                        <th class="py-2.5 px-3 font-medium">Tatkaal Slot</th>
+                      </tr>
+                    </thead>
+                    <tbody id="slots-tbody" class="divide-y divide-slate-100 tabular-nums"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Panel 3: Fee & Document Estimator -->
+              <div id="panel-fees" class="hidden mt-4 space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div>
+                    <label for="fee-service" class="block text-[11px] font-medium text-slate-600 mb-1">Application Type</label>
+                    <select
+                      id="fee-service"
+                      onchange="updateFeeEstimator()"
+                      class="w-full h-9 px-2.5 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-900"
+                    >
+                      <option value="fresh">Fresh Passport (Adult)</option>
+                      <option value="renewal">Re-issue / Renewal</option>
+                      <option value="minor">Minor (&lt; 18 Years)</option>
+                      <option value="pcc">Police Clearance (PCC)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="fee-pages" class="block text-[11px] font-medium text-slate-600 mb-1">Booklet Size</label>
+                    <select
+                      id="fee-pages"
+                      onchange="updateFeeEstimator()"
+                      class="w-full h-9 px-2.5 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-900"
+                    >
+                      <option value="36">36 Pages (Standard)</option>
+                      <option value="60">60 Pages (Frequent Flyer)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="fee-scheme" class="block text-[11px] font-medium text-slate-600 mb-1">Processing Speed</label>
+                    <select
+                      id="fee-scheme"
+                      onchange="updateFeeEstimator()"
+                      class="w-full h-9 px-2.5 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-900"
+                    >
+                      <option value="normal">Normal</option>
+                      <option value="tatkaal">Tatkaal (Priority)</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="fee-output" class="bg-white border border-slate-200 rounded-lg p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: Focal Civic Showcase Card -->
+          <div class="lg:col-span-5 flex flex-col">
+            <div class="relative flex-1 min-h-[340px] rounded-2xl overflow-hidden border border-slate-200 bg-gradient-to-br from-[#0B2545] via-[#13315C] to-[#1D3557] flex flex-col justify-between p-7 text-white">
+              <div class="flex items-center justify-between text-xs text-slate-300 font-mono">
+                <span>DIGITAL CITIZEN INFRASTRUCTURE</span>
+                <span>GIGW 3.0</span>
+              </div>
+
+              <!-- Clean Geometric Emblem Illustration -->
+              <div class="my-auto py-8 flex flex-col items-center text-center">
+                <div class="w-20 h-20 rounded-full border border-amber-400/40 bg-white/5 flex items-center justify-center mb-4">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" class="w-10 h-10 text-amber-400">
+                    <circle cx="12" cy="12" r="9" />
+                    <circle cx="12" cy="12" r="2.2" />
+                    <path d="M12 3v6.8M12 14.2V21M3 12h6.8M14.2 12H21M5.64 5.64l4.8 4.8M13.56 13.56l4.8 4.8M18.36 5.64l-4.8 4.8M10.44 13.56l-4.8 4.8" />
+                  </svg>
+                </div>
+                <p class="font-serif text-xl font-medium text-white max-w-xs">
+                  e-Passport &amp; DigiLocker Ready Centres Nationwide
+                </p>
+                <p class="mt-2 text-xs text-slate-300 max-w-xs leading-relaxed">
+                  Paperless document verification and ICAO-compliant biometric booklets across all 37 Regional Passport Offices.
+                </p>
+              </div>
+
+              <!-- Verified National Reach Metrics -->
+              <div class="pt-5 border-t border-white/15 grid grid-cols-3 gap-3 tabular-nums">
+                <div>
+                  <div class="font-mono text-lg font-semibold">520+</div>
+                  <div class="text-[11px] text-slate-300 leading-tight">PSK &amp; POPSK Centres</div>
+                </div>
+                <div class="border-l border-white/20 pl-3">
+                  <div class="font-mono text-lg font-semibold">3–7 Days</div>
+                  <div class="text-[11px] text-slate-300 leading-tight">Normal Dispatch</div>
+                </div>
+                <div class="border-l border-white/20 pl-3">
+                  <div class="font-mono text-lg font-semibold">1.4 Cr+</div>
+                  <div class="text-[11px] text-slate-300 leading-tight">Issued Annually</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Primary Citizen Services (4-Pillar Grid) -->
+      <section id="services" class="px-6 lg:px-12 py-12 bg-[#F8FAFC]">
+        <div class="max-w-[1240px] mx-auto">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <h2 id="txt-services-title" class="text-2xl font-semibold tracking-tight text-[#0B2545]">
+                Primary Citizen Services
+              </h2>
+              <p class="mt-1.5 text-sm text-slate-600 max-w-2xl">
+                Choose your passport journey to view upfront turnaround times, fees, and required documents.
+              </p>
+            </div>
+            <a
+              href="#hero"
+              onclick="switchConsoleTab('fees')"
+              class="text-sm font-semibold text-[#0B2545] hover:underline whitespace-nowrap"
+            >
+              Compare All Fees &rarr;
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+            <article class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs text-slate-500 font-mono tabular-nums">
+                  <span>01</span>
+                  <span>7–14 days · ₹1,500</span>
+                </div>
+                <h3 class="mt-3 text-lg font-semibold text-[#0B2545]">Fresh Passport</h3>
+                <p class="mt-1 text-xs font-medium text-slate-500">First-time adult and minor applicants</p>
+                <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                  For Indian citizens applying for a passport for the first time, including biometric capture and verification.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-slate-100">
+                <button
+                  type="button"
+                  onclick="openChecklistModal('fresh')"
+                  class="text-xs font-semibold text-[#0B2545] hover:underline"
+                >
+                  View Document Checklist &rarr;
+                </button>
+              </div>
+            </article>
+
+            <article class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs text-slate-500 font-mono tabular-nums">
+                  <span>02</span>
+                  <span>5–10 days · ₹1,500</span>
+                </div>
+                <h3 class="mt-3 text-lg font-semibold text-[#0B2545]">Renew or Re-issue</h3>
+                <p class="mt-1 text-xs font-medium text-slate-500">Expiring validity or detail updates</p>
+                <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                  Renew up to 1 year before expiry or 3 years after expiry, or update name, address, or appearance.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-slate-100">
+                <button
+                  type="button"
+                  onclick="openChecklistModal('renewal')"
+                  class="text-xs font-semibold text-[#0B2545] hover:underline"
+                >
+                  View Document Checklist &rarr;
+                </button>
+              </div>
+            </article>
+
+            <article class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs text-slate-500 font-mono tabular-nums">
+                  <span>03</span>
+                  <span>1–3 days · ₹3,500</span>
+                </div>
+                <h3 class="mt-3 text-lg font-semibold text-[#0B2545]">Tatkaal Urgent Service</h3>
+                <p class="mt-1 text-xs font-medium text-slate-500">Priority dispatch for urgent travel</p>
+                <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                  Accelerated printing and Speed Post dispatch. Police verification is conducted post-issuance for eligible citizens.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-slate-100">
+                <button
+                  type="button"
+                  onclick="openChecklistModal('tatkaal')"
+                  class="text-xs font-semibold text-[#0B2545] hover:underline"
+                >
+                  View Document Checklist &rarr;
+                </button>
+              </div>
+            </article>
+
+            <article class="bg-white border border-slate-200 rounded-xl p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between text-xs text-slate-500 font-mono tabular-nums">
+                  <span>04</span>
+                  <span>7–12 days · ₹500</span>
+                </div>
+                <h3 class="mt-3 text-lg font-semibold text-[#0B2545]">Police Clearance (PCC)</h3>
+                <p class="mt-1 text-xs font-medium text-slate-500">Overseas employment &amp; long-stay visas</p>
+                <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                  Obtain a Police Clearance Certificate for foreign employment, immigration, or Diplomatic/Official booklets.
+                </p>
+              </div>
+              <div class="mt-5 pt-4 border-t border-slate-100">
+                <button
+                  type="button"
+                  onclick="openChecklistModal('pcc')"
+                  class="text-xs font-semibold text-[#0B2545] hover:underline"
+                >
+                  View Document Checklist &rarr;
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Interactive 4-Step Application Journey -->
+      <section id="journey" class="px-6 lg:px-12 py-12 bg-white border-y border-slate-200">
+        <div class="max-w-[1240px] mx-auto">
+          <div class="max-w-2xl mb-8">
+            <h2 class="text-2xl font-semibold tracking-tight text-[#0B2545]">
+              How the Passport Process Works
+            </h2>
+            <p class="mt-1.5 text-sm text-slate-600">
+              Four predictable milestones from document check to Speed Post delivery.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3" id="step-buttons"></div>
+          <div id="step-detail-box" class="mt-4 p-5 bg-[#F8FAFC] border border-slate-200 rounded-xl"></div>
+        </div>
+      </section>
+
+      <!-- 6. Static Advisories & 24x7 Support (Zero Scrolling Marquee) -->
+      <section class="px-6 lg:px-12 py-12 bg-[#F8FAFC]">
+        <div class="max-w-[1240px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-7">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-xl font-semibold tracking-tight text-[#0B2545]">
+                Official Advisories &amp; Notices
+              </h2>
+              <span class="text-xs text-slate-500">Dated Updates</span>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl divide-y divide-slate-200">
+              <details open class="p-4 group">
+                <summary class="cursor-pointer list-none flex items-start justify-between gap-4">
+                  <div>
+                    <div class="text-xs text-slate-500 font-mono">
+                      11 Dec 2026 · <span class="font-sans font-medium text-[#B45309]">e-Passport Rollout</span>
+                    </div>
+                    <h3 class="mt-1 text-sm font-semibold text-slate-900">
+                      Chip-enabled e-Passports now issued across all 37 Regional Passport Offices
+                    </h3>
+                  </div>
+                  <span class="text-xs font-medium text-[#0B2545] shrink-0">Toggle</span>
+                </summary>
+                <p class="mt-2.5 pt-2.5 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+                  All fresh and renewed booklets printed from December 2026 onwards include ICAO-compliant RFID security chips with zero extra fee. Existing valid passports remain valid until expiry.
+                </p>
+              </details>
+              <details class="p-4 group">
+                <summary class="cursor-pointer list-none flex items-start justify-between gap-4">
+                  <div>
+                    <div class="text-xs text-slate-500 font-mono">
+                      08 Dec 2026 · <span class="font-sans font-medium text-[#B45309]">Security Notice</span>
+                    </div>
+                    <h3 class="mt-1 text-sm font-semibold text-slate-900">
+                      Apply only via passportindia.gov.in — beware of unauthorized booking portals
+                    </h3>
+                  </div>
+                  <span class="text-xs font-medium text-[#0B2545] shrink-0">Toggle</span>
+                </summary>
+                <p class="mt-2.5 pt-2.5 border-t border-slate-100 text-xs text-slate-600 leading-relaxed">
+                  Official fees are strictly ₹1,500 (Normal) and ₹3,500 (Tatkaal). Citizens are advised to verify the .gov.in domain before entering Aadhaar details or making online payments.
+                </p>
+              </details>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <h2 class="text-xl font-semibold tracking-tight text-[#0B2545] mb-4">
+              24&times;7 National Helpline &amp; Support
+            </h2>
+            <div class="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
+              <div>
+                <div class="text-xs text-slate-500">National Call Centre (17 Languages)</div>
+                <div class="font-mono text-2xl font-bold text-[#0B2545] tabular-nums mt-0.5">
+                  1800-258-1800
+                </div>
+                <div class="text-xs text-slate-600 mt-1">
+                  Toll-free · Available 24&times;7 for application &amp; appointment help
+                </div>
+              </div>
+              <div class="pt-4 border-t border-slate-100 grid grid-cols-2 gap-3">
+                <a
+                  href="#hero"
+                  onclick="switchConsoleTab('slots')"
+                  class="p-3 border border-slate-200 rounded-lg hover:border-slate-300 transition-colors"
+                >
+                  <div class="text-xs font-semibold text-slate-900">Locate PSK / POPSK</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Check nearest centre</div>
+                </a>
+                <button
+                  type="button"
+                  onclick="openLoginModal()"
+                  class="p-3 border border-slate-200 rounded-lg text-left hover:border-slate-300 transition-colors"
+                >
+                  <div class="text-xs font-semibold text-slate-900">mPassport Seva</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">Mobile &amp; SMS alerts</div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 7. Quiet Institutional Footer -->
+    <footer class="bg-[#0B2545] text-slate-300 px-6 lg:px-12 py-8">
+      <div class="max-w-[1240px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6 text-xs">
+        <div>
+          <div class="font-semibold text-white">
+            Consular, Passport &amp; Visa (CPV) Division · Ministry of External Affairs
+          </div>
+          <div class="mt-1 text-slate-400">
+            Built in accordance with Guidelines for Indian Government Websites (GIGW 3.0) &amp; WCAG 2.1 AA.
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-5">
+          <a href="#services" class="hover:text-white transition-colors">Citizen Charter</a>
+          <a href="#services" class="hover:text-white transition-colors">RTI &amp; Circulars</a>
+          <a href="#services" class="hover:text-white transition-colors">Privacy Policy</a>
+          <a href="#services" class="hover:text-white transition-colors">CPGRAMS Grievance</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Checklist Modal -->
+    <div id="checklist-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+      <div class="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-6 shadow-xl">
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <div id="modal-meta" class="text-xs font-mono text-slate-500"></div>
+            <h3 id="modal-title" class="mt-1 text-xl font-semibold text-[#0B2545]"></h3>
+          </div>
+          <button type="button" onclick="closeChecklistModal()" class="text-slate-500 hover:text-slate-900 text-sm font-medium">
+            Close
+          </button>
+        </div>
+        <div id="modal-body" class="mt-4 space-y-2.5 text-xs text-slate-700"></div>
+      </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+      <div class="bg-white border border-slate-200 rounded-2xl max-w-md w-full p-6 shadow-xl">
+        <div class="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
+          <div>
+            <div class="text-xs font-medium text-[#B45309]">Passport Seva Portal</div>
+            <h3 class="mt-0.5 text-xl font-semibold text-[#0B2545]">Citizen Sign In / Register</h3>
+          </div>
+          <button type="button" onclick="closeLoginModal()" class="text-slate-500 hover:text-slate-900 text-sm font-medium">
+            Close
+          </button>
+        </div>
+        <form onsubmit="event.preventDefault(); document.getElementById('login-success').classList.remove('hidden');" class="mt-4 space-y-4">
+          <div>
+            <label for="login-id" class="block text-xs font-medium text-slate-700 mb-1">Login ID or Email</label>
+            <input id="login-id" type="text" required value="citizen.demo@india.gov.in" class="w-full h-10 px-3 border border-slate-300 rounded-lg text-sm" />
+          </div>
+          <div>
+            <label for="login-pw" class="block text-xs font-medium text-slate-700 mb-1">Password / OTP</label>
+            <input id="login-pw" type="password" required value="••••••••••" class="w-full h-10 px-3 border border-slate-300 rounded-lg text-sm" />
+          </div>
+          <button type="submit" class="w-full h-10 bg-[#0B2545] hover:bg-[#13315C] text-white text-sm font-semibold rounded-lg">
+            Sign In with MeriPehchaan / DigiLocker
+          </button>
+          <p id="login-success" class="hidden text-xs text-teal-800 bg-teal-50 border border-teal-200 rounded-lg p-3 text-center">
+            Demo authentication verified. Citizens land directly on saved drafts or slot booking.
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const TRACK_DB = {
+        DL1064829102426: {
+          name: 'Aarav Sharma',
+          service: 'Fresh Passport · Normal (36 Pages)',
+          centre: 'PSK Herald House, ITO, New Delhi',
+          updated: '12 Dec 2026',
+          summary: 'Police verification report clear; passport is queued for printing at Central Printing Press.',
+          stages: [
+            { label: 'Submitted', date: '04 Dec', done: true },
+            { label: 'PSK Biometrics', date: '08 Dec', done: true },
+            { label: 'Police Clear', date: '11 Dec', done: true },
+            { label: 'Speed Post', date: 'Est. 15 Dec', done: false },
+          ],
+        },
+        MH2081749201126: {
+          name: 'Meera Kulkarni',
+          service: 'Re-issue / Renewal · Tatkaal (60 Pages)',
+          centre: 'PSK Lower Parel, Mumbai',
+          updated: '13 Dec 2026',
+          summary: 'Passport printed and handed over to India Post Speed Post (EM849201945IN).',
+          stages: [
+            { label: 'Submitted', date: '10 Dec', done: true },
+            { label: 'PSK Biometrics', date: '11 Dec', done: true },
+            { label: 'Quality Check', date: '12 Dec', done: true },
+            { label: 'Dispatched', date: '13 Dec', done: true },
+          ],
+        },
+      };
+
+      const SLOTS_DB = {
+        'New Delhi': [
+          { name: 'PSK Herald House, ITO', type: 'PSK', normal: '16 Dec (28 slots)', tatkaal: '14 Dec (9 slots)' },
+          { name: 'PSK Shalimar Place', type: 'PSK', normal: '17 Dec (42 slots)', tatkaal: '14 Dec (14 slots)' },
+          { name: 'POPSK Janakpuri', type: 'POPSK', normal: '18 Dec (19 slots)', tatkaal: 'Normal only' },
+        ],
+        Mumbai: [
+          { name: 'PSK Lower Parel', type: 'PSK', normal: '15 Dec (16 slots)', tatkaal: '14 Dec (6 slots)' },
+          { name: 'PSK Malad West', type: 'PSK', normal: '17 Dec (34 slots)', tatkaal: '14 Dec (11 slots)' },
+        ],
+        Bengaluru: [
+          { name: 'PSK Lalbagh Road', type: 'PSK', normal: '16 Dec (31 slots)', tatkaal: '14 Dec (12 slots)' },
+          { name: 'PSK Marathahalli', type: 'PSK', normal: '18 Dec (45 slots)', tatkaal: '14 Dec (15 slots)' },
+        ],
+      };
+
+      const CHECKLISTS = {
+        fresh: {
+          title: 'Fresh Passport — Document Checklist',
+          meta: '7–14 working days · Starting ₹1,500',
+          docs: [
+            'Proof of Present Address (Aadhaar, Utility Bill, or Bank Statement)',
+            'Proof of Date of Birth (Birth Certificate, PAN, or Class 10 Marksheet)',
+            'DigiLocker verification supported for paperless submission',
+          ],
+        },
+        renewal: {
+          title: 'Renew or Re-issue — Document Checklist',
+          meta: '5–10 working days · Starting ₹1,500',
+          docs: [
+            'Original existing passport + self-attested copy of first & last two pages',
+            'Supporting proof only if changing address, spouse name, or ECR status',
+          ],
+        },
+        tatkaal: {
+          title: 'Tatkaal Urgent Service — Document Checklist',
+          meta: '1–3 working days · Starting ₹3,500',
+          docs: [
+            'Any 3 approved identity & address proofs (Aadhaar + PAN + Voter ID / DL)',
+            'Standard self-attested Annexure E declaration',
+          ],
+        },
+        pcc: {
+          title: 'Police Clearance (PCC) — Document Checklist',
+          meta: '7–12 working days · Statutory Fee ₹500',
+          docs: [
+            'Valid Indian Passport in original with self-attested copy',
+            'Employment contract or visa embassy request letter (where applicable)',
+          ],
+        },
+      };
+
+      const STEPS = [
+        {
+          step: '01',
+          duration: '5 mins',
+          title: 'Verify Required Documents',
+          desc: 'Check exact Address and Date of Birth proofs upfront using the Fee & Document Estimator, or link documents directly from DigiLocker.',
+          tip: 'Tip: Ensure spelling matches identically across Aadhaar and birth proof.',
+        },
+        {
+          step: '02',
+          duration: '12 mins',
+          title: 'Submit Form & Book PSK Slot',
+          desc: 'Complete the simplified online form, pay the statutory fee via UPI, card, or net banking, and select your nearest PSK or POPSK slot.',
+          tip: 'Tip: Morning slots (9:00 AM – 10:30 AM) have the shortest biometric queues.',
+        },
+        {
+          step: '03',
+          duration: '45 mins',
+          title: 'Visit Kendra for Biometrics',
+          desc: 'Arrive 15 minutes before your slot with original documents. Counters A, B, and C handle verification, biometrics, and granting.',
+          tip: 'Tip: Carry originals—photocopies are no longer needed at modernised PSKs.',
+        },
+        {
+          step: '04',
+          duration: '3–7 days',
+          title: 'Police Verification & Dispatch',
+          desc: 'Police verification is completed digitally via the mPassport Police App before e-Passport printing and Speed Post delivery.',
+          tip: 'Tip: Track Speed Post dispatch directly from the homepage console.',
+        },
+      ];
+
+      function switchConsoleTab(tab) {
+        ['track', 'slots', 'fees'].forEach((t) => {
+          document.getElementById('panel-' + t).classList.toggle('hidden', t !== tab);
+          const btn = document.getElementById('tab-btn-' + t);
+          if (t === tab) {
+            btn.className = 'py-2 px-3 rounded-md text-xs sm:text-sm font-medium bg-white text-[#0B2545] shadow-sm transition-colors whitespace-nowrap truncate';
+          } else {
+            btn.className = 'py-2 px-3 rounded-md text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap truncate';
+          }
+        });
+      }
+
+      function renderTrackResult(id) {
+        const rec = TRACK_DB[id];
+        const container = document.getElementById('track-result');
+        if (!rec) {
+          container.innerHTML = '<p class="text-xs text-rose-700">File number not found. Try DL1064829102426 or MH2081749201126.</p>';
+          return;
+        }
+        container.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <div class="text-xs text-slate-500">${rec.service} · ${rec.centre}</div>
+              <div class="text-sm font-semibold text-slate-900 mt-0.5">${rec.name} · <span class="font-mono text-xs text-slate-600">${id}</span></div>
+            </div>
+            <span class="text-xs font-medium text-teal-800">Updated ${rec.updated}</span>
+          </div>
+          <p class="mt-3 text-xs text-slate-700">${rec.summary}</p>
+          <div class="mt-3.5 grid grid-cols-2 sm:grid-cols-4 gap-2">
+            ${rec.stages
+              .map(
+                (s) => `
+                <div class="p-2.5 rounded-lg border text-xs ${s.done ? 'bg-slate-50 border-slate-300 text-slate-900' : 'bg-white border-slate-200 text-slate-400'}">
+                  <div class="font-semibold">${s.done ? '✓ ' : ''}${s.label}</div>
+                  <div class="mt-1 font-mono text-[11px] text-slate-500">${s.date}</div>
+                </div>`
+              )
+              .join('')}
+          </div>`;
+      }
+
+      function handleTrackSubmit(e) {
+        e.preventDefault();
+        const val = document.getElementById('file-input').value.trim().toUpperCase();
+        renderTrackResult(val);
+      }
+
+      function loadSampleTrack(id) {
+        document.getElementById('file-input').value = id;
+        renderTrackResult(id);
+      }
+
+      function renderSlotsTable() {
+        const city = document.getElementById('city-select').value;
+        const rows = SLOTS_DB[city] || [];
+        document.getElementById('slots-tbody').innerHTML = rows
+          .map(
+            (r) => `
+            <tr class="hover:bg-slate-50/70">
+              <td class="py-2.5 px-3.5 font-medium text-slate-900">
+                <div>${r.name}</div>
+                <div class="text-[11px] font-normal text-slate-500">${r.type}</div>
+              </td>
+              <td class="py-2.5 px-3 font-medium text-teal-800">${r.normal}</td>
+              <td class="py-2.5 px-3 font-medium text-[#B45309]">${r.tatkaal}</td>
+            </tr>`
+          )
+          .join('');
+      }
+
+      function updateFeeEstimator() {
+        const svc = document.getElementById('fee-service').value;
+        const pages = document.getElementById('fee-pages').value;
+        const scheme = document.getElementById('fee-scheme').value;
+        let total = 1500;
+        let note = '36 Pages · 10-Yr Validity';
+        if (svc === 'pcc') {
+          total = 500;
+          note = 'Standard PCC Statutory Fee';
+        } else if (svc === 'minor') {
+          total = 1000 + (scheme === 'tatkaal' ? 2000 : 0);
+          note = scheme === 'tatkaal' ? '₹1,000 Minor + ₹2,000 Tatkaal' : 'Minor 36-Page (5-Yr Validity)';
+        } else {
+          const base = pages === '60' ? 2000 : 1500;
+          total = base + (scheme === 'tatkaal' ? 2000 : 0);
+          note = `₹${base.toLocaleString('en-IN')} (${pages}p)` + (scheme === 'tatkaal' ? ' + ₹2,000 Tatkaal' : '');
+        }
+        document.getElementById('fee-output').innerHTML = `
+          <div>
+            <div class="text-xs text-slate-500">${note}</div>
+            <div class="mt-0.5 font-mono text-2xl font-bold text-[#0B2545] tabular-nums">₹${total.toLocaleString('en-IN')}</div>
+          </div>
+          <div class="text-xs text-slate-600">
+            <div class="font-semibold text-slate-800">Originals Required:</div>
+            <div>• Proof of Present Address &amp; Date of Birth (DigiLocker accepted)</div>
+          </div>`;
+      }
+
+      function renderSteps(activeIdx) {
+        document.getElementById('step-buttons').innerHTML = STEPS.map((st, idx) => {
+          const active = idx === activeIdx;
+          return `
+            <button type="button" onclick="renderSteps(${idx})" class="text-left p-4 rounded-xl border transition-colors ${
+            active ? 'bg-[#0B2545] border-[#0B2545] text-white' : 'bg-[#F8FAFC] border-slate-200 text-slate-900 hover:border-slate-300'
+          }">
+              <div class="flex items-center justify-between text-xs font-mono">
+                <span class="${active ? 'text-amber-400' : 'text-slate-500'}">Step ${st.step}</span>
+                <span class="${active ? 'text-slate-300' : 'text-slate-500'}">${st.duration}</span>
+              </div>
+              <div class="mt-2 text-sm font-semibold">${st.title}</div>
+            </button>`;
+        }).join('');
+        const s = STEPS[activeIdx];
+        document.getElementById('step-detail-box').innerHTML = `
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="max-w-2xl">
+              <div class="text-xs font-mono text-slate-500">Stage ${s.step} · Est. ${s.duration}</div>
+              <p class="mt-1 text-sm text-slate-800 leading-relaxed">${s.desc}</p>
+            </div>
+            <div class="md:max-w-sm p-3.5 bg-white border border-slate-200 rounded-lg text-xs text-slate-700">${s.tip}</div>
+          </div>`;
+      }
+
+      function openChecklistModal(key) {
+        const item = CHECKLISTS[key];
+        document.getElementById('modal-meta').textContent = item.meta;
+        document.getElementById('modal-title').textContent = item.title;
+        document.getElementById('modal-body').innerHTML = item.docs
+          .map((d) => `<div class="p-3 bg-slate-50 border border-slate-200 rounded-lg">✓ ${d}</div>`)
+          .join('');
+        document.getElementById('checklist-modal').classList.remove('hidden');
+      }
+      function closeChecklistModal() {
+        document.getElementById('checklist-modal').classList.add('hidden');
+      }
+      function openLoginModal() {
+        document.getElementById('login-modal').classList.remove('hidden');
+      }
+      function closeLoginModal() {
+        document.getElementById('login-modal').classList.add('hidden');
+      }
+      function toggleScreenReaderNotice() {
+        document.getElementById('sr-notice').classList.toggle('hidden');
+      }
+      function setTextScale(scale) {
+        const root = document.getElementById('page-root');
+        root.classList.toggle('text-[17px]', scale === 'large');
+        root.classList.toggle('text-[15px]', scale === 'normal');
+      }
+      function setLang(lang) {
+        const isHi = lang === 'hi';
+        document.getElementById('txt-ministry').textContent = isHi
+          ? 'विदेश मंत्रालय, भारत सरकार'
+          : 'Ministry of External Affairs, Government of India';
+        document.getElementById('txt-brand').textContent = isHi ? 'पासपोर्ट सेवा' : 'Passport Seva';
+        document.getElementById('txt-hero-title').textContent = isHi
+          ? 'सरलता और स्पष्टता के साथ अपना भारतीय पासपोर्ट आवेदन व ट्रैक करें।'
+          : 'Apply, renew, and track your Indian passport with clarity.';
+        document.getElementById('btn-login').textContent = isHi ? 'नागरिक लॉगिन' : 'Citizen Login';
+        document.getElementById('btn-lang-en').className = isHi
+          ? 'px-2 py-0.5 rounded text-[11px] font-medium text-slate-200'
+          : 'px-2 py-0.5 rounded text-[11px] font-medium bg-white text-[#0B2545]';
+        document.getElementById('btn-lang-hi').className = isHi
+          ? 'px-2 py-0.5 rounded text-[11px] font-medium bg-white text-[#0B2545]'
+          : 'px-2 py-0.5 rounded text-[11px] font-medium text-slate-200';
+      }
+
+      // Initialize interactive sections on load
+      renderTrackResult('DL1064829102426');
+      renderSlotsTable();
+      updateFeeEstimator();
+      renderSteps(0);
+    </script>
+  </body>
+</html>
